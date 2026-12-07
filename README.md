@@ -1,7 +1,7 @@
 <a href="https://keelinfra.io">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/readme/hero-dark.svg">
-    <img alt="Extended Security for Jenkins 2.541.x: Jenkins 2.541.3, the last LTS that runs on Java 17, with the core security fixes released after it. Upstream moves on to 2.555.1 and 2.580.2 on Java 21 only; this line stays on Java 17, now at 2.541.3-k4." src=".github/readme/hero-light.svg" width="100%">
+    <img alt="Extended Security for Jenkins 2.541.x: Jenkins 2.541.3, the last LTS that runs on Java 17, with the core security fixes released after it. Upstream moves on to 2.555.1 and 2.580.2 on Java 21 only; this line stays on Java 17, now at 2.541.3-k5." src=".github/readme/hero-light.svg" width="100%">
   </picture>
 </a>
 
@@ -35,7 +35,7 @@ Each line lives on its own branch, with the patches, a build script and tests. E
 
 | Line | Base | Java | Branch | Latest release | Covers advisories up to |
 | --- | --- | --- | --- | --- | --- |
-| **2.541.x** | 2.541.3, the last LTS on Java 17 | 17 | [`stable-2.541`](../../tree/stable-2.541) | [`2.541.3-k4`](../../releases/tag/2.541.3-k4) | 2026-10-28 |
+| **2.541.x** | 2.541.3, the last LTS on Java 17 | 17 | [`stable-2.541`](../../tree/stable-2.541) | [`2.541.3-k5`](../../releases/tag/2.541.3-k5) | 2026-10-28 |
 
 Only Jenkins core, Remoting and Stapler are patched. Plugins are not. What each line promises, and what it doesn't do, is in [PROMISES.md](PROMISES.md).
 
@@ -52,8 +52,8 @@ The release WAR replaces the `jenkins.war` of a Jenkins already on the line's ba
 Download and check the WAR:
 
 ```sh
-curl -fLO https://github.com/keelinfra/jenkins-extended-security/releases/download/2.541.3-k4/jenkins.war
-curl -fLO https://github.com/keelinfra/jenkins-extended-security/releases/download/2.541.3-k4/sha256sums.txt
+curl -fLO https://github.com/keelinfra/jenkins-extended-security/releases/download/2.541.3-k5/jenkins.war
+curl -fLO https://github.com/keelinfra/jenkins-extended-security/releases/download/2.541.3-k5/sha256sums.txt
 sha256sum -c sha256sums.txt
 gh attestation verify jenkins.war --repo keelinfra/jenkins-extended-security
 ```
@@ -69,9 +69,9 @@ gh attestation verify oci://ghcr.io/keelinfra/jenkins:2.541 --repo keelinfra/jen
 
 | Official image | This image |
 | --- | --- |
-| `jenkins/jenkins:2.541.3-lts-jdk17` | `ghcr.io/keelinfra/jenkins:2.541` (latest release)<br>`:2.541.3-k4` (that release)<br>`:2.541.3-k4-YYYYMMDD` (one build, never changes) |
+| `jenkins/jenkins:2.541.3-lts-jdk17` | `ghcr.io/keelinfra/jenkins:2.541` (latest release)<br>`:2.541.3-k5` (that release)<br>`:2.541.3-k5-YYYYMMDD` (one build, never changes) |
 
-`2.541` and `2.541.3-k4` are rebuilt when Debian or Temurin ship updates. In a Dockerfile, `FROM ghcr.io/keelinfra/jenkins:2.541` replaces `FROM jenkins/jenkins:2.541.3-lts-jdk17`.
+`2.541` and `2.541.3-k5` are rebuilt when Debian or Temurin ship updates. In a Dockerfile, `FROM ghcr.io/keelinfra/jenkins:2.541` replaces `FROM jenkins/jenkins:2.541.3-lts-jdk17`.
 
 ### deb or rpm
 
@@ -90,7 +90,7 @@ Hold the package, or the next package upgrade puts back an upstream WAR.
 The `X-Jenkins` header and the version in the page footer show the patched version:
 
 ```sh
-curl -sI http://localhost:8080/login | grep X-Jenkins    # X-Jenkins: 2.541.3-k4
+curl -sI http://localhost:8080/login | grep X-Jenkins    # X-Jenkins: 2.541.3-k5
 ```
 
 > [!WARNING]
