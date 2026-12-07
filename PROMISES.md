@@ -19,6 +19,7 @@ Each release measured against the release-timing promise. Days are calendar days
 
 | Trigger date | Trigger | Release | Published | Days | Target |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-07 | Spring Framework and Spring Security advisories found in the 2.541.3 WAR; the 2026-11-18 check had missed them ([Other dependencies](../../blob/stable-2.541/COVERAGE.md#other-dependencies)) | [`2.541.3-k5`](../../releases/tag/2.541.3-k5) | 2026-12-07 | 0 | 30 |
 | 2026-11-18 | handlebars, lodash and Guava advisories found in the 2.541.3 WAR ([Other dependencies](../../blob/stable-2.541/COVERAGE.md#other-dependencies)) | [`2.541.3-k4`](../../releases/tag/2.541.3-k4) | 2026-11-19 | 1 | 30 |
 | 2026-11-13 | Jetty 12.1.5 advisories found in 2.541.3's Winstone ([Jetty](../../blob/stable-2.541/COVERAGE.md#jetty)) | [`2.541.3-k3`](../../releases/tag/2.541.3-k3) | 2026-11-15 | 2 | 30 |
 | 2026-10-28 | [Jenkins security advisory](https://www.jenkins.io/security/advisory/2026-10-28/), 15 core issues | [`2.541.3-k2`](../../releases/tag/2.541.3-k2) | 2026-10-29 | 1 | 7 |
