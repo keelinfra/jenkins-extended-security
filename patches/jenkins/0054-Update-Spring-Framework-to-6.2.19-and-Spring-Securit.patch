@@ -1,0 +1,46 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Xianpeng <3353385+shenxianpeng@users.noreply.github.com>
+Date: Mon, 7 Dec 2026 14:30:00 +0000
+Subject: [PATCH] Update Spring Framework to 6.2.19 and Spring Security to
+ 6.5.11
+
+Not an upstream commit. Upstream moved to Spring Framework 7 and Spring
+Security 7 (2.580.x), which is a larger change than 2.541.x needs. These
+are the newest releases on the lines 2.541.3 ships (Spring Framework
+6.2.14, Spring Security 6.5.7), so only patch releases change.
+
+Spring Framework 6.2.19 fixes GHSA-659m-px2c-25wj, GHSA-9f52-rjqv-25qv,
+GHSA-r5w3-xv2f-j59q, GHSA-wxpp-56q6-5pcg and GHSA-7m2p-62gw-p8qq.
+Spring Security 6.5.11 fixes GHSA-vxf7-qj7q-83fh, GHSA-x2wq-9x2f-fhj7,
+GHSA-mf92-479x-3373, GHSA-293q-567p-wmwq and GHSA-x2r2-rvhq-2mqv.
+GHSA-549f-4rpc-3rw9 (spring-web EscapedErrors) has no 6.2.x fix; Jenkins
+core does not use EscapedErrors.
+---
+ bom/pom.xml | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/bom/pom.xml b/bom/pom.xml
+index ffc5e0e1f5..2ab819881f 100644
+--- a/bom/pom.xml
++++ b/bom/pom.xml
+@@ -63,7 +63,7 @@ THE SOFTWARE.
+       <dependency>
+         <groupId>org.springframework</groupId>
+         <artifactId>spring-framework-bom</artifactId>
+-        <version>6.2.14</version>
++        <version>6.2.19</version>
+         <type>pom</type>
+         <scope>import</scope>
+       </dependency>
+@@ -71,7 +71,7 @@ THE SOFTWARE.
+         <!-- https://docs.spring.io/spring-security/reference/6.3/getting-spring-security.html#getting-maven-no-boot -->
+         <groupId>org.springframework.security</groupId>
+         <artifactId>spring-security-bom</artifactId>
+-        <version>6.5.7</version>
++        <version>6.5.11</version>
+         <type>pom</type>
+         <scope>import</scope>
+       </dependency>
+-- 
+2.43.0
+
