@@ -4,6 +4,15 @@ Core issues from the Jenkins security advisories published after 2.541.3, and wh
 
 Plugin issues are not covered; see [Plugins](#plugins) for the ones whose fix does not install on 2.541.x.
 
+## Fixed in the base LTS
+
+2.541.3 itself fixes the core issues of the 2026-03-18 advisory. They are listed here because scanners still report them, against stock 2.541.3 as well: the GitHub advisory database gives 2.555 as the only fixed version and leaves out the 2.541.3 LTS fix (checked 2026-12-08). The [OpenVEX file](#scanners) of each release covers them.
+
+| Issue | CVE | Fixed in |
+| --- | --- | --- |
+| SECURITY-3657 | CVE-2026-33001 | 2.541.3 |
+| SECURITY-3674 | CVE-2026-33002 | 2.541.3 |
+
 ## 2026-06-10
 
 | Issue | CVE | Patch | Upstream commit | Notes |
@@ -98,7 +107,27 @@ Other libraries in 2.541.3's WAR that [OSV](https://osv.dev) lists advisories fo
 
 6.2.19 and 6.5.11 are the newest releases on the Spring lines 2.541.3 ships, so only patch releases change; the Spring 7 lines upstream moved to are a larger change. Jenkins core's own code calls none of the Spring Framework APIs these advisories are about (SpEL, `UriComponentsBuilder`, `AntPathMatcher`); plugins can, since they see core's Spring classes.
 
-Still listed by OSV and not changed here: Spring Framework 6.2.19 is affected by [GHSA-549f-4rpc-3rw9](https://github.com/advisories/GHSA-549f-4rpc-3rw9) (CVE-2026-59281, Moderate, XSS via `EscapedErrors`), fixed only in 7.0.9; Jenkins core does not use `EscapedErrors`. `commons-lang` 2.6 is affected by [GHSA-j288-q9x7-2f5v](https://github.com/advisories/GHSA-j288-q9x7-2f5v) (CVE-2025-48924), which has no fixed 2.x release; upstream 2.580.2 ships the same jar. `jenkins-core` itself is matched by version number to core advisories: the 2026-03-18 ones (SECURITY-3657, SECURITY-3674) are fixed in 2.541.3 itself, and the later ones are in the tables above.
+Still listed by OSV and not changed here: Spring Framework 6.2.19 is affected by [GHSA-549f-4rpc-3rw9](https://github.com/advisories/GHSA-549f-4rpc-3rw9) (CVE-2026-59281, Moderate, XSS via `EscapedErrors`), fixed only in 7.0.9; Jenkins core does not use `EscapedErrors`. `commons-lang` 2.6 is affected by [GHSA-j288-q9x7-2f5v](https://github.com/advisories/GHSA-j288-q9x7-2f5v) (CVE-2025-48924), which has no fixed 2.x release; upstream 2.580.2 ships the same jar. `jenkins-core` itself is matched by version number to core advisories: see [Scanners](#scanners).
+
+## Scanners
+
+Scanners match `jenkins-core`, Remoting and Stapler by version number, so they report the core advisories above against these builds even though the fixes are in them. Each release from `2.541.3-k5` has `jenkins.war.openvex.json`, an [OpenVEX](https://openvex.dev) file that marks each CVE in the tables above, and in [Fixed in the base LTS](#fixed-in-the-base-lts), as fixed in that release. `scripts/openvex.py` writes it from this file. Pass it to the scanner:
+
+```sh
+trivy rootfs --vex jenkins.war.openvex.json jenkins.war
+grype jenkins.war --vex jenkins.war.openvex.json
+```
+
+It marks nothing else. Dependency advisories that are not fixed here, such as the Spring Framework and commons-lang ones above, stay in the scan. Grype also reports advisories for the plugins bundled in `WEB-INF/detached-plugins`; those are plugins, see [Plugins](#plugins).
+
+Grype matches by GHSA ID, so `scripts/openvex.py` adds the GHSA IDs that [OSV](https://osv.dev) lists for each CVE. On 2026-12-08 OSV had GHSA IDs only for the 2026-03-18 and 2026-06-10 issues, so scanners did not report the later ones at all, on these builds or on stock 2.541.3. When GHSA IDs appear for them, rerun the script to refresh the file.
+
+Measured on `2.541.3-k5`, 2026-12-08 (Trivy 0.77.0, Grype 0.122.1):
+
+| Scanner | Stock 2.541.3 | `2.541.3-k5` | `2.541.3-k5` with the OpenVEX file |
+| --- | --- | --- | --- |
+| Trivy | 30 | 12 | 2 (commons-lang, Spring Framework above) |
+| Grype | 68 | 50 | 40 (the same 2, and 38 in bundled plugins) |
 
 ## Plugins
 

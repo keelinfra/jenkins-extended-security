@@ -34,6 +34,8 @@ jobs:
         with:
           persist-credentials: false
       - run: shellcheck build.sh docker/*.sh test/*.sh
+      - name: OpenVEX script reads COVERAGE.md
+        run: python3 scripts/openvex.py 2.541.3-k0 0 0 --timestamp 2000-01-01T00:00:00Z --offline | python3 -m json.tool > /dev/null
 
   build:
     runs-on: ubuntu-24.04
