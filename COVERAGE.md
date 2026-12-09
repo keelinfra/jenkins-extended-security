@@ -131,7 +131,7 @@ Measured on `2.541.3-k5`, 2026-12-08 (Trivy 0.77.0, Grype 0.122.1):
 
 ## Plugins
 
-Most plugin fixes published since 2.541.3 still install on it: update those plugins as usual. The fixes below need a newer core, so on 2.541.x the newest version you can install is still affected. Update center data from 2026-11-25, plugins with a published fix only.
+Most plugin fixes published since 2.541.3 still install on it: update those plugins as usual. The fixes below need a newer core, so on 2.541.x the newest version you can install is still affected. Update center data from 2026-12-09, plugins with a published fix only.
 
 | Plugin | Installs | Newest on 2.541.x | Issue | CVE | Advisory | Fixed in | Needs core |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -139,13 +139,16 @@ Most plugin fixes published since 2.541.3 still install on it: update those plug
 | workflow-multibranch | 220,908 | 841.vec5b_9e1806ec | SECURITY-3729, exposure of System-scoped credentials | CVE-2026-92130 | [2026-09-16](https://www.jenkins.io/security/advisory/2026-09-16/#SECURITY-3729) | 842.v3a_b_59b_57b_e6e | 2.555.3 |
 | pipeline-groovy-lib | 195,050 | 798.v5cc688825312 | SECURITY-3815, CSRF | CVE-2026-84663 | [2026-09-02](https://www.jenkins.io/security/advisory/2026-09-02/#SECURITY-3815) | 805.va_fc79344957d | 2.555.1 |
 | pipeline-groovy-lib | | | SECURITY-3796, path traversal | CVE-2026-92131 | [2026-09-16](https://www.jenkins.io/security/advisory/2026-09-16/#SECURITY-3796) | 806.v408277b_33d1d | 2.555.1 |
+| config-file-provider | 94,685 | 1006.vc7366c201f57 | SECURITY-3809, credentials not masked in build log | CVE-2026-148501 | [2026-12-09](https://www.jenkins.io/security/advisory/2026-12-09/#SECURITY-3809) | 1016.v45ec4d9795b_c | 2.555.1 |
 | warnings-ng | 18,389 | 13.10085.v94a_d6ca_82b_f6 | SECURITY-3937, stored XSS | CVE-2026-92134 | [2026-09-16](https://www.jenkins.io/security/advisory/2026-09-16/#SECURITY-3937) | 13.10223.10225.vcf001b_b_b_3a_90 | 2.555.3 |
 | coverage | 16,940 | 2.3139.v731d2e83ea_8a_ | SECURITY-4118, stored XSS | CVE-2026-92135 | [2026-09-16](https://www.jenkins.io/security/advisory/2026-09-16/#SECURITY-4118) | 3.3325.3327.v26c59e218691 | 2.555.3 |
 | azure-ad | 5,423 | 678.vf350db_9b_563a_ | SECURITY-3935, privilege escalation | CVE-2026-84672 | [2026-09-02](https://www.jenkins.io/security/advisory/2026-09-02/#SECURITY-3935) | 711.v34046f788fd7 | 2.555.3 |
 | customizable-header | 5,192 | 295.v2544b_ca_19b_97 | SECURITY-4104, improper access control leads to XSS | CVE-2026-84673 | [2026-09-02](https://www.jenkins.io/security/advisory/2026-09-02/#SECURITY-4104) | 330.v8a_8d87511ea_1 | 2.555.3 |
 | bitbucket-push-and-pull-request | 4,303 | 3.4.0 | SECURITY-3980, SSRF that can capture credentials | CVE-2026-92139 | [2026-09-16](https://www.jenkins.io/security/advisory/2026-09-16/#SECURITY-3980) | 4.1.0 | 2.555.3 |
+| oras-artifact-manager | 0 | 15.vf6b_b_89da_9103 | SECURITY-4062, lack of job isolation | CVE-2026-148507 | [2026-12-09](https://www.jenkins.io/security/advisory/2026-12-09/#SECURITY-4062) | 25.v7ccd50b_f8895 | 2.568.3 |
+| oras-parameters | 0 | 50.v2e55a_84cdd0d | SECURITY-4063, exposure of System-scoped credentials | CVE-2026-148506 | [2026-12-09](https://www.jenkins.io/security/advisory/2026-12-09/#SECURITY-4063) | 57.v51b_175e3db_c9 | 2.568.3 |
 
-Jenkins shows these warnings on 2.541.x and keeps showing them. A plugin rebuilt here with the fix would show them too, because the update center's warning applies to every version on that plugin line, so this project does not ship plugins. The way off them is a core that runs on Java 21 (2.555.1 or later; 2.568.1 for workflow-cps). If you depend on one of these plugins and cannot move yet, open an issue.
+Jenkins shows these warnings on 2.541.x and keeps showing them. A plugin rebuilt here with the fix would show them too, because the update center's warning applies to every version on that plugin line, so this project does not ship plugins. The way off them is a core that runs on Java 21 (2.555.1 or later; 2.568.1 for workflow-cps, 2.568.3 for the ORAS plugins). If you depend on one of these plugins and cannot move yet, open an issue.
 
 Jenkins also shows the 2026-11-25 warning [SECURITY-4325](https://www.jenkins.io/security/advisory/2026-11-25/#SECURITY-4325) for warnings-ng 13.10085.v94a_d6ca_82b_f6, because the update center's warning covers every version up to the fix. The advisory says only 13.10251.va_452d3553728 and later are affected, so that version is not, and the table does not list it.
 
